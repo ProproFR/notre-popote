@@ -112,6 +112,7 @@ h1{font-size:clamp(32px,7vw,44px);line-height:1.05;font-weight:800;margin:0}
 <div class="chips" id="rsort"></div>
 <div id="pickhead"></div>
 </div>
+<div id="rcar"></div>
 <p class="tag" id="rcount" style="border:0;padding:0"></p>
 <div class="grid" id="rlist"></div>
 </main>
@@ -147,15 +148,37 @@ details.have summary{min-height:44px;display:flex;align-items:center;cursor:poin
 .pi{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:0 0 0 12px;min-height:40px;background:var(--card);font-size:15px}
 .pi button{width:36px;height:36px;border:0;background:none;color:var(--mute);font-size:17px;border-radius:50%}
 .quick button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--line);background:none;font-size:14px}
-#v-reserve h3{font-size:15px;color:var(--mute);margin:16px 0 2px;font-weight:500}
+#v-reserve h3{font-size:15px;color:var(--mute);margin:16px 0 6px;font-weight:500}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 6px}
+.rhead h2{margin:0;font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.1}.rhead .note{margin:2px 0 0}
+.rpic{width:120px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:1;border-radius:16px;border:0;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;font-size:12.5px;line-height:1.15;text-align:center;color:var(--ink);transition:transform .12s}
+.tile svg{width:44%;height:auto}
+.tile:active{transform:scale(.94)}
+.tile.on{background:var(--tom);color:#fff;font-weight:500}
+.tile.on::after{content:"✓";position:absolute;top:6px;right:8px;font-size:13px;font-weight:800}
+.tile.add{border:1.5px dashed var(--line);background:none}
+.car{margin:8px 0 18px}
+.car .ch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.car h3{font-size:19px;margin:0;font-weight:800}
+.car .ch button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:18px}
+.crow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 6px;scrollbar-width:none}
+.mini{flex:0 0 min(62vw,230px);scroll-snap-align:start;text-align:left;border:0;background:none;padding:0}
+.mini .mp{display:block;border-radius:18px;overflow:hidden;aspect-ratio:200/120;position:relative}
+.mini .mp svg{display:block;width:100%;height:100%}
+.mini .badge{position:absolute;left:8px;bottom:8px;background:#fff;color:#1d1420;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700}
+.mini .heart{position:absolute;right:8px;top:8px;background:var(--saf);color:#1d1420;border-radius:999px;padding:1px 8px;font-size:12.5px;font-weight:700}
+.mini b{display:block;margin-top:6px;font-size:15.5px;line-height:1.25;font-weight:700}
+.mini small{color:var(--mute);font-size:13px}
+.allh{font-size:19px;font-weight:800;margin:6px 0 0}
 </style>
 <main class="w" id="v-reserve" hidden>
-<h2 style="margin:18px 0 4px;font-size:22px">Ce qu'on a à la maison</h2>
-<p class="note" style="margin:0 0 10px">Tout ce qui est ici sort de la liste de courses et fait monter les recettes réalisables.</p>
-<div class="addrow"><input type="text" id="pnew" list="canons" placeholder="Ajouter (ex. riz, beurre, carottes)" aria-label="Ajouter à la réserve"><button class="btn" id="padd">Ajouter</button></div>
+<div class="rhead"><div><h2>Notre réserve</h2><p class="note" id="pcount"></p></div><svg viewBox="0 0 120 80" class="rpic" aria-hidden="true"><rect x="8" y="10" width="104" height="66" rx="8" fill="#3d1d3c"/><rect x="14" y="16" width="92" height="54" rx="4" fill="#fff6df"/><path d="M14 43h92" stroke="#3d1d3c" stroke-width="3"/><g transform="translate(30 32) scale(.55)">${ICO.carotte}</g><g transform="translate(52 31) scale(.55)">${ICO.fromage}</g><g transform="translate(76 32) scale(.55)">${ICO.tomate}</g><g transform="translate(30 58) scale(.55)">${ICO.oeuf}</g><g transform="translate(56 58) scale(.55)">${ICO.lait}</g><g transform="translate(84 58) scale(.55)">${ICO.pates}</g></svg></div>
+<p class="note" style="margin:0 0 10px">Touche un produit pour dire qu'il est à la maison. Il sort de la liste de courses et fait monter les recettes réalisables.</p>
+<input type="search" id="pnew" placeholder="Chercher un produit (ex. riz, feta, cumin)" aria-label="Chercher un produit">
 <datalist id="canons"></datalist>
-<h3>Ajout rapide</h3>
-<div class="chips quick" id="quick"></div>
+<div class="chips" id="pcats"></div>
 <div id="pantry"></div>
 <details class="have" style="margin-top:28px"><summary>À propos et données</summary>
 <p class="note">Notre popote est un site personnel, non commercial et non référencé, utilisé par deux personnes. Pas de publicité, pas de cookie de mesure d'audience ni de traceur.</p>
@@ -293,10 +316,25 @@ const ICO={
  feuille:`<path d="M-14 10q-2-20 24-22 0 22-24 22z" fill="#4f9a3a"/><path d="M-14 10q10-8 22-20" stroke="#8cc96f" stroke-width="1.5" fill="none"/>`,
  lait:`<path d="M-8-6l3-6h10l3 6v18h-16z" fill="#fff" stroke="#dfe6ee" stroke-width="1.5"/><rect x="-5" y="-15" width="10" height="4" rx="1" fill="#4a90d9"/><rect x="-8" y="0" width="16" height="6" fill="#cfe1f5"/>`,
  miel:`<path d="M-10-6h20v14q0 5-5 5h-10q-5 0-5-5z" fill="#f2a900"/><rect x="-11" y="-11" width="22" height="5" rx="2" fill="#a8742a"/><path d="M-6 0q6 3 12 0" stroke="#ffd36b" stroke-width="1.5" fill="none"/>`,
+ sel:`<path d="M-7-6h14v16q0 3-3 3H-4q-3 0-3-3z" fill="#fff" stroke="#cfd6de" stroke-width="1.5"/><path d="M-6-6q0-9 6-9t6 9z" fill="#b8c2cc"/><g fill="#8a96a3"><circle cx="-2" cy="-11" r="1"/><circle cx="2" cy="-10" r="1"/></g>`,
+ huile:`<path d="M-6-4l2-6h8l2 6v16q0 3-3 3H-3q-3 0-3-3z" fill="#c9b13a"/><rect x="-3" y="-16" width="6" height="6" rx="1" fill="#3f8a3a"/><rect x="-6" y="2" width="12" height="6" fill="#f3e7a6"/>`,
+ farine:`<path d="M-11-10h22l2 22h-26z" fill="#f3ead8" stroke="#d9cbb0" stroke-width="1.5"/><path d="M-11-10l4 5 4-5 4 5 4-5 4 5 2-5" fill="none" stroke="#d9cbb0" stroke-width="1.5"/><path d="M-5 4q5-6 10 0-5 6-10 0z" fill="#e2b84a"/>`,
+ sucre:`<g stroke="#e4ddd2" stroke-width="1.5" fill="#fff"><rect x="-14" y="-2" width="12" height="12" rx="2"/><rect x="2" y="-2" width="12" height="12" rx="2"/><rect x="-6" y="-14" width="12" height="12" rx="2"/></g>`,
+ epice:`<rect x="-8" y="-6" width="16" height="18" rx="3" fill="#fff" opacity=".9"/><rect x="-7" y="0" width="14" height="11" rx="2" fill="#c8552b"/><rect x="-9" y="-12" width="18" height="7" rx="2" fill="#3d1d3c"/>`,
+ sauce:`<path d="M-6 0q0-6 4-8v-6h4v6q4 2 4 8v12h-12z" fill="#6b2a1f"/><rect x="-6" y="2" width="12" height="6" fill="#f2a900"/><rect x="-2.5" y="-17" width="5" height="4" fill="#d2402a"/>`,
+ bouteille:`<path d="M-6-2q0-5 4-7v-7h4v7q4 2 4 7v14h-12z" fill="#3f7d5a"/><rect x="-6" y="2" width="12" height="6" fill="#f6efe2"/>`,
  beurre:`<path d="M-15 0l6-8h24l-6 8z" fill="#fbe7a0"/><path d="M-15 0h24v8h-24z" fill="#f6d36a"/><path d="M9 0l6-8v8l-6 8z" fill="#e8c24f"/>`,
 };
 const BG={plats:'#f6e1d1',entrees:'#e2eed8',accomp:'#efe5c6',pains:'#f2e1c3',desserts:'#f7dbe4',boissons:'#d8ecef',bases:'#e8e2f2'};
 const LIQ={fraise:'#e8506a',citron:'#f3d65a',citronv:'#9bd06a',orange:'#f5a442',gingembre:'#e9c98a',chocolat:'#7a4a2a',lait:'#f6efe2',pomme:'#e6a84a',fruit:'#f2c94c',banane:'#f2df8a',miel:'#e8a13a',feuille:'#9fcf7a',tomate:'#e0533f'};
+function canIcon(c,r){
+  const ic=D.cicons&&D.cicons[c];if(ic)return ic;const t=norm(c);
+  if(/^sel|fleur de sel/.test(t))return'sel';if(/huile/.test(t))return'huile';if(/farine|maizena|semoule|chapelure|flocons/.test(t))return'farine';
+  if(/sucre|edulcorant/.test(t))return'sucre';if(/vin|biere|rhum|gin|cidre|alcool|champagne|limonade|jus/.test(t))return'bouteille';
+  if(r==='ep')return'epice';if(r==='mo'||/sauce|vinaigre|moutarde|ketchup|mayonnaise|bouillon|fond/.test(t))return'sauce';return'';
+}
+const RCOL={fl:'#e3efd9',vp:'#f6dcd6',cr:'#fbefc9',es:'#efe5d6',eu:'#f7dbe4',ep:'#f4dfcf',mo:'#e8e2f2',bo:'#f2e1c3',bs:'#d8ecef',au:'#e9e9e9'};
+function tileSvg(c,r){const k=canIcon(c,r);return`<svg viewBox="-20 -20 40 40" aria-hidden="true">${k?ICO[k]:`<circle r="14" fill="${RCOL[r]||'#eee'}" stroke="#0002"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#3d1d3c">${esc(c[0])}</text>`}</svg>`}
 const ico=(k,x,y,s=1)=>ICO[k]?`<g transform="translate(${x} ${y}) scale(${s})">${ICO[k]}</g>`:'';
 function illus(e){
   if(illus.c[e.k])return illus.c[e.k];
@@ -444,8 +482,27 @@ function rRecettes(){
   if(rsort==='temps')r.sort((a,b)=>(a.e.min||999)-(b.e.min||999));
   if(rsort==='saison'){const sc=e=>(e.sz||[]).includes(CURS)?(e.sz.length<4?0:1):2;r.sort((a,b)=>sc(a.e)-sc(b.e))}
   if(rsort==='facile')r.sort((a,b)=>a.e.diff-b.e.diff||(a.e.min||999)-(b.e.min||999));
-  $('#rcount').textContent=r.length+' recettes';
+  const showCar=!t&&rflt==='all';
+  $('#rcar').innerHTML=showCar?carousels(r.map(x=>x.e)):'';
+  $('#rcount').innerHTML=showCar?`<span class="allh">Toutes les recettes</span> · ${r.length}`:r.length+' recettes';
   $('#rlist').innerHTML=r.length?r.map(({e,h})=>`<button class="c" data-${pick?'choose':'open'}="${e.k}"><span class="pic">${illus(e)}</span><h3>${esc(e.title)}</h3><p>${e.min?fmtMin(e.min)+(e.wait?' + attente':'')+' · ':''}${DIFF[e.diff]} · ${priceTxt(e)}${e.tags.includes('vege')?' · végé':''}${e.sz&&e.sz.length<4?' · '+szTxt(e):''}</p>${(()=>{const rt=rateOf(e.k);return rt?`<small>${starsRO(rt.avg)} ${String(Math.round(rt.avg*10)/10).replace('.',',')} (${rt.n} avis)</small>`:''})()}<div class="meter"><i style="width:${h[1]?Math.round(h[0]/h[1]*100):0}%"></i></div><small>${h[1]?`${h[0]} ingrédient${h[0]>1?'s':''} sur ${h[1]} en réserve`:'Ingrédients non détaillés'}</small></button>`).join(''):'<p class="empty">Aucune recette trouvée.</p>';
+}
+function mini(e){const rt=rateOf(e.k);
+  return`<button class="mini" data-${pick?'choose':'open'}="${e.k}"><span class="mp">${illus(e)}<span class="badge">${e.min?fmtMin(e.min):''}${e.min?' · ':''}${e.eurp!=null?eur(e.eurp)+'/pers.':DIFF[e.diff]}</span>${rt?`<span class="heart">★ ${String(Math.round(rt.avg*10)/10).replace('.',',')}</span>`:''}</span><b>${esc(e.title)}</b><small>${DIFF[e.diff]}${e.wait?' · + attente':''}</small></button>`}
+function carousels(pool){
+  const pp=e=>e.eurp!=null?e.eurp:e.eur/4,inS=e=>(e.sz||[]).includes(CURS)&&e.sz.length<4;
+  const hr=e=>{const h=haveRatio(e);return h[1]?h[0]/h[1]:0};
+  const seed=Number(ymd(new Date()).replace(/-/g,''));const shuf=a=>a.map((e,i)=>[((i+1)*9301+seed*49297)%233280,e]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const rows=[
+    ['Vos coups de cœur',pool.filter(e=>(rateOf(e.k)||{avg:0}).avg>=4).sort((a,b)=>rateOf(b.k).avg-rateOf(a.k).avg)],
+    ['Prêtes avec votre réserve',Object.keys(pantry).length?pool.filter(e=>hr(e)>=.4).sort((a,b)=>hr(b)-hr(a)):[]],
+    ['De saison : '+SZN[CURS].toLowerCase(),shuf(pool.filter(inS))],
+    ['Vite fait en semaine',shuf(pool.filter(e=>e.min&&e.min<=30&&!e.wait))],
+    ['Petit budget',pool.filter(e=>pp(e)<=2.5).sort((a,b)=>pp(a)-pp(b))],
+    ['Envie de voyager',shuf(pool.filter(e=>e.tags.includes('monde')))],
+    ['Vos vidéos Instagram',shuf(pool.filter(e=>e.tags.includes('video')))],
+  ].filter(([,l])=>l.length>=3);
+  return rows.map(([t,l],i)=>`<section class="car"><div class="ch"><h3>${esc(t)}</h3><span><button data-cs="${i}" data-dir="-1" aria-label="Précédent">‹</button> <button data-cs="${i}" data-dir="1" aria-label="Suivant">›</button></span></div><div class="crow" id="crow${i}">${l.slice(0,14).map(mini).join('')}</div></section>`).join('');
 }
 function slotLabel(id){const[d,s]=id.split('_');const dt=new Date(d+'T12:00');return DAYS[(dt.getDay()+6)%7]+' '+(s==='midi'?'midi':'soir')}
 function shopLines(){
@@ -472,13 +529,25 @@ function rCourses(){
   $('#havesum').textContent=`Déjà en réserve (${have.length})`;
   $('#have').innerHTML=have.map(i=>`<div class="it"><label><b>${esc(i.c)}</b><span class="q">${esc(qtyText(i))}</span><small>Vérifie qu'il en reste assez · ${esc([...i.from].join(', '))}</small></label></div>`).join('');
 }
+let pcat='',pq='',ESS=[];
 function rReserve(){
   const items=Object.entries(pantry).map(([id,p])=>({id,...p}));
-  const have=new Set(items.map(i=>i.id));
-  $('#quick').innerHTML=QUICK.filter(q=>!have.has(slug(q))).map(q=>`<button data-q="${esc(q)}">+ ${esc(q)}</button>`).join('');
-  if(!items.length){$('#pantry').innerHTML='<p class="empty">La réserve est vide. Ajoute ce que vous avez dans les placards, le frigo et le congélateur.</p>';return}
-  const g={};items.forEach(i=>(g[i.r||'au']=g[i.r||'au']||[]).push(i));
-  $('#pantry').innerHTML=Object.keys(D.rayons).filter(r=>g[r]).map(r=>`<h3>${esc(D.rayons[r])}</h3><div class="pant">${g[r].sort((a,b)=>a.n.localeCompare(b.n)).map(i=>`<span class="pi">${esc(i.n)}<button data-prm="${esc(i.id)}" aria-label="Retirer ${esc(i.n)}">×</button></span>`).join('')}</div>`).join('');
+  $('#pcount').textContent=items.length?`${items.length} produit${items.length>1?'s':''} à la maison`:'Rien pour l\'instant : touche ce que vous avez.';
+  if(!pcat)pcat=items.length?'maison':'ess';
+  const cats=[['maison',`À la maison · ${items.length}`],['ess','Essentiels']].concat(Object.entries(D.rayons));
+  $('#pcats').innerHTML=cats.map(([k,l])=>`<button data-pc="${k}" aria-pressed="${k===pcat&&!pq}">${esc(l)}</button>`).join('');
+  const tile=(c,r)=>{const on=!!pantry[slug(c)];return`<button class="tile${on?' on':''}" data-tile="${esc(c)}" aria-pressed="${on}">${tileSvg(c,r)}<span>${esc(c)}</span></button>`};
+  let list;
+  const t=norm(pq.trim());
+  if(t){list=D.canons.filter(([c])=>norm(c).includes(t));
+    const exact=list.some(([c])=>norm(c)===t);
+    $('#pantry').innerHTML=`<h3>Résultats</h3><div class="tiles">${list.slice(0,60).map(([c,r])=>tile(c,r)).join('')}${exact?'':`<button class="tile add" data-tile="${esc(pq.trim()[0].toUpperCase()+pq.trim().slice(1))}"><span style="font-size:26px">+</span><span>Ajouter « ${esc(pq.trim())} »</span></button>`}</div>`;return}
+  if(pcat==='maison'){
+    if(!items.length){$('#pantry').innerHTML='<p class="empty">Rien à la maison pour l\'instant. Ouvre « Essentiels » et touche ce que vous avez.</p>';return}
+    const g={};items.forEach(i=>(g[i.r||'au']=g[i.r||'au']||[]).push(i));
+    $('#pantry').innerHTML=Object.keys(D.rayons).filter(r=>g[r]).map(r=>`<h3>${esc(D.rayons[r])}</h3><div class="tiles">${g[r].sort((a,b)=>a.n.localeCompare(b.n)).map(i=>tile(i.n,i.r||'au')).join('')}</div>`).join('');return}
+  if(pcat==='ess')list=ESS;else list=D.canons.filter(([,r])=>r===pcat);
+  $('#pantry').innerHTML=`<div class="tiles" style="margin-top:12px">${list.map(([c,r])=>tile(c,r)).join('')}</div>`;
 }
 function block(a,cls,pi){
   let h='',open=false;const tag=cls==='steps'?'ol':'ul';
@@ -560,6 +629,9 @@ document.addEventListener('click',ev=>{
   if(d.rc){rcat=d.rc;rRecettes();return}
   if(d.rs){rsort=d.rs;rRecettes();return}
   if(d.rf){rflt=d.rf;rRecettes();return}
+  if(d.cs){const row=$('#crow'+d.cs);row.scrollBy({left:+d.dir*row.clientWidth*.8,behavior:'smooth'});return}
+  if(d.tile){const c=d.tile,id=slug(c);if(pantry[id])del('pantry',id);else addPantry(c);return}
+  if(d.pc){pcat=d.pc;rReserve();return}
   if(d.who){who=d.who;try{localStorage.setItem('popote-who',who)}catch(e){}ui();return}
   if(d.star&&openR&&who){const id=openR+'__'+slug(who),r=ratings[id]||{},s=+d.star;if(r.s===s&&!r.c)del('ratings',id);else put('ratings',id,{...r,k:openR,who,s:r.s===s?0:s,t:Date.now()});return}
   if(d.ver){ver=+d.ver;rRecipe();return}
@@ -591,7 +663,8 @@ document.addEventListener('change',ev=>{const k=ev.target.dataset.chk;if(!k)retu
 $('#rq').addEventListener('input',e=>{rq=e.target.value;rRecettes()});
 document.addEventListener('change',e=>{if(e.target.id==='rsortsel'){rsort=e.target.value;rRecettes()}});
 $('#mnew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#madd').click()});
-$('#pnew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#padd').click()});
+$('#pnew').addEventListener('input',e=>{pq=e.target.value;rReserve()});
+$('#pnew').addEventListener('keydown',e=>{if(e.key==='Enter'&&pq.trim()){const hit=D.canons.find(([c])=>norm(c)===norm(pq.trim()));addPantry(hit?hit[0]:pq.trim());}});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')});
 function closeR(){openR=null;$('#rv').classList.remove('on')}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))$('#sheet').classList.remove('on');else if(openR)closeR()}});
@@ -609,6 +682,9 @@ async function start(){
   const el=document.getElementById('recdata');
   if(el){D=JSON.parse(el.textContent)}else{const res=await fetch('recettes.json');D=await res.json()}
   D.r.forEach(e=>{R[e.k]=e;e._s=norm([e.title,...e.v.flatMap(v=>[v.src,...v.ing.filter(x=>typeof x==='string')])].join(' '))});
+  {const cnt={};D.r.forEach(e=>e.v[0].pi.forEach(p=>{if(p)cnt[p[0]]=(cnt[p[0]]||0)+1}));const rmap=Object.fromEntries(D.canons);
+   ESS=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,72).map(([c])=>[c,rmap[c]||'au']).sort((a,b)=>Object.keys(D.rayons).indexOf(a[1])-Object.keys(D.rayons).indexOf(b[1])||a[0].localeCompare(b[0]));}
+  {const rp=document.querySelector('.rpic');rp.innerHTML=rp.innerHTML.replace(/\$\{ICO\.(\w+)\}/g,(m,k)=>ICO[k]||'');}
   $('#canons').innerHTML=D.canons.map(([c])=>`<option value="${esc(c)}">`).join('');
   route();
   store=await firebaseStore().catch(err=>{console.warn(err);return null})||localStore();
