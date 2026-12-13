@@ -1,12 +1,10 @@
-// Configuration Firebase de Notre popote.
-// Remplace les valeurs ci-dessous par celles de ton projet Firebase
-// (Console Firebase > Paramètres du projet > Vos applications > Configuration).
+// Configuration Firebase de Notre popote (projet notre-popote-f6681).
 // Ces clés ne sont pas secrètes : la sécurité vient des règles Firestore (firestore.rules).
 window.POPOTE_FIREBASE = {
-  apiKey: "A_REMPLIR",
-  authDomain: "A_REMPLIR.firebaseapp.com",
-  projectId: "A_REMPLIR",
-  storageBucket: "A_REMPLIR.appspot.com",
-  messagingSenderId: "A_REMPLIR",
-  appId: "A_REMPLIR"
+  apiKey: "AIzaSyATq6YBYSDbp_c3GL1jPhEJxACFEIJbOFk",
+  authDomain: "notre-popote-f6681.firebaseapp.com",
+  projectId: "notre-popote-f6681",
+  storageBucket: "notre-popote-f6681.firebasestorage.app",
+  messagingSenderId: "303288579209",
+  appId: "1:303288579209:web:4e2e928271425e7ce90258"
 };
