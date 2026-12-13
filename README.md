@@ -1,0 +1,43 @@
+# Notre popote
+
+Planning de repas et liste de courses partagés entre deux personnes, avec la réserve, les notes des recettes, les prix estimés, la difficulté et les temps.
+Site statique (GitHub Pages) + base Firebase Firestore pour la synchro en direct entre les téléphones.
+
+## Fichiers
+
+- `index.html` : l'application
+- `recettes.json` : les 265 recettes (Instagram + classiques)
+- `firebase-config.js` : la configuration Firebase à remplir
+- `firestore.rules` : les règles de sécurité à coller dans Firebase
+- `.nojekyll` : indique à GitHub Pages de servir les fichiers tels quels
+
+## Mise en route
+
+### 1. Firebase (base de données partagée, gratuite)
+
+1. Aller sur https://console.firebase.google.com et créer un projet « notre-popote » (Google Analytics : inutile, le désactiver).
+2. **Build > Authentication > Commencer > Sign-in method** : activer **Anonyme**.
+3. **Build > Firestore Database > Créer une base de données** : emplacement `europe-west` (par ex. `eur3`), démarrer en **mode production**.
+4. Onglet **Règles** de Firestore : remplacer le contenu par celui de `firestore.rules`, puis **Publier**.
+5. **Paramètres du projet (roue dentée) > Vos applications > icône Web `</>`** : nom « popote », sans Firebase Hosting. Copier l'objet `firebaseConfig` affiché.
+6. Coller ces valeurs dans `firebase-config.js` à la place des `A_REMPLIR`.
+7. **Authentication > Paramètres > Domaines autorisés** : ajouter `proprofr.github.io`.
+
+### 2. GitHub Pages
+
+1. Créer un dépôt `notre-popote` sur le compte GitHub (public) et y mettre ces fichiers (GitHub Desktop : glisser le dossier, Commit, Push).
+2. Dépôt > **Settings > Pages** : Source « Deploy from a branch », branche `main`, dossier `/ (root)`.
+3. Le site sera en ligne à `https://proprofr.github.io/notre-popote/` après une minute.
+
+### 3. Inviter Solène
+
+Ouvrir le site, appuyer sur **Inviter** en haut : le lien copié contient le code du foyer. L'envoyer à Solène ; en l'ouvrant, son téléphone rejoint le même foyer et tout est partagé en direct.
+Ce lien donne accès aux données du foyer : ne pas le publier.
+
+Sur iPhone : Safari > Partager > « Sur l'écran d'accueil » pour avoir l'icône.
+
+## Données et vie privée
+
+Site personnel non commercial, non référencé (`noindex`), sans cookie de mesure d'audience ni publicité.
+Les seules données stockées sont celles saisies dans l'appli (planning, réserve, courses, notes), dans Firestore, sous un code de foyer aléatoire.
+La connexion anonyme Firebase est strictement nécessaire au fonctionnement (exemptée de consentement).
