@@ -12,6 +12,14 @@ Site statique (GitHub Pages) + base Firebase Firestore pour la synchro en direct
 - Appli installable (manifest, icônes) et utilisable hors ligne (`sw.js`).
 - Partage natif de la liste de courses.
 
+## Refonte de l'interface (18 décembre 2026, 2e passage)
+
+- Semaine : carte « Ce soir » en haut (ou une idée de plat si rien n'est prévu), jours passés repliés, un seul bouton ✓ et un menu ⋯ par repas (portions, autre idée, restes, changer de jour, retirer).
+- En-tête compact : rond avec l'initiale (qui utilise le téléphone, état de la synchro, lien d'invitation).
+- Fiche recette : barre du bas « Ajouter à la semaine » / « Cuisiner », ingrédients avant les notes.
+- Courses : barre de progression, bouton flottant « Ranger N achats dans la réserve ».
+- Corrections de données : « oignons nouveaux » n'est plus compté comme du veau, prix revus pour les vidéos sans quantités, deux faux « végé » retirés.
+
 ## Nouveautés (18 décembre 2026)
 
 - Réserve : dates de péremption (onglet « Dates de péremption »), alerte et rangée « À finir vite ».
