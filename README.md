@@ -3,12 +3,23 @@
 Planning de repas et liste de courses partagés entre deux personnes, avec la réserve, les notes des recettes, les prix estimés, la difficulté et les temps.
 Site statique (GitHub Pages) + base Firebase Firestore pour la synchro en direct entre les téléphones.
 
+## Nouveautés (décembre 2026)
+
+- Mode cuisine pas à pas : grand texte, écran qui reste allumé, minuteurs repérés dans les étapes.
+- Portions ajustables sur chaque fiche.
+- Bouton ✓ « C'est cuisiné » dans la semaine, avec retrait de la réserve de ce qui est fini.
+- Ajout de vos propres recettes (collection `custom`).
+- Appli installable (manifest, icônes) et utilisable hors ligne (`sw.js`).
+- Partage natif de la liste de courses.
+
 ## Fichiers
 
 - `index.html` : l'application
 - `recettes.json` : les 265 recettes (Instagram + classiques)
 - `firebase-config.js` : la configuration Firebase à remplir
 - `firestore.rules` : les règles de sécurité à coller dans Firebase
+- `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` : installation sur l'écran d'accueil
+- `sw.js` : fonctionnement hors ligne
 - `.nojekyll` : indique à GitHub Pages de servir les fichiers tels quels
 
 ## Mise en route

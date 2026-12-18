@@ -6,10 +6,10 @@ service cloud.firestore {
     match /foyers/{code}/{col}/{id} {
       allow read, delete: if request.auth != null
         && code.size() >= 16
-        && col in ['plan', 'pantry', 'shop', 'ratings'];
+        && col in ['plan', 'pantry', 'shop', 'ratings', 'custom'];
       allow create, update: if request.auth != null
         && code.size() >= 16
-        && col in ['plan', 'pantry', 'shop', 'ratings']
+        && col in ['plan', 'pantry', 'shop', 'ratings', 'custom']
         && request.resource.data.size() < 30;
     }
   }
