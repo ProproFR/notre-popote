@@ -12,6 +12,14 @@ Site statique (GitHub Pages) + base Firebase Firestore pour la synchro en direct
 - Appli installable (manifest, icônes) et utilisable hors ligne (`sw.js`).
 - Partage natif de la liste de courses.
 
+## Nouveautés (18 décembre 2026)
+
+- Réserve : dates de péremption (onglet « Dates de péremption »), alerte et rangée « À finir vite ».
+- Semaine : restes (🍱), changer un seul repas (↻), « Nos règles » (thème par soir, minimum végé et poisson, midis), rappels du jour et du lendemain, résumé de l'équilibre.
+- Recettes : historique (« Pas fait depuis longtemps », « Vos classiques », nombre de fois cuisiné), prix estimé de nos propres recettes, ajout depuis un lien (données schema.org de la page, via un relais public si besoin) ou depuis un texte collé.
+- Courses : suggestions (achats fréquents, produits finis), panier estimé, mode magasin plein écran avec l'ordre des rayons.
+- Les réglages (`cfg-rules`, `cfg-order`) sont rangés dans la collection `plan`, et les achats fréquents (`f_…`) dans `shop` : pas de changement des règles Firestore.
+
 ## Fichiers
 
 - `index.html` : l'application
